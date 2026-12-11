@@ -1,0 +1,11 @@
+[package]
+name = "ringbox-pilot"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "The ringbox shipP AUTOPILOT (step 1, optimizer pilot): world snapshot -> plan (beam over events + CMA polish, PILOT stage-1 pattern) -> the same pad inputs as the Xbox pad. Shared by the phone brain (ringbox-brain) and the desktop (ringbox-py)."
+
+[dependencies]
+ringbox-core = { path = "../ringbox-core" }
+pilot-core = { path = "../pilot-core" }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

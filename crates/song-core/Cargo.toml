@@ -1,0 +1,23 @@
+[package]
+name = "song-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "The song layer for shader-audio (plan: shader-backdrop/AUDIO_RUST_HANDOFF.md stage 3): the song index, the analysed song packs, and what they give at a song position (sections, beat map, drum hits, stem levels)."
+
+[dependencies]
+audio-core = { path = "../audio-core" }
+miniz_oxide = "0.8"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+rusqlite = { version = "0.40", features = ["bundled"], optional = true }
+libc = "0.2"
+
+[features]
+# the desktop song index (tracks.db); the phone gets the pack path from ShaderEditor and needs no sqlite
+default = ["index"]
+index = ["dep:rusqlite"]
+
+[[bin]]
+name = "song-run"
+path = "src/bin/song-run.rs"
+required-features = ["index"]

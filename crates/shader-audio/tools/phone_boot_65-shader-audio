@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# DESC: (Termux:Boot) start the live audio analysis for ShaderEditor's beat clock (Rust mode, switch ~/.shader/audio_rust).
+# 2026-11-22. The process sleeps unless ShaderEditor says hello (~4 wake-ups per second while asleep). Without it
+# ShaderEditor simply uses its Java clock. Source: comrade ~/builds/crossplatform/shader-rust (crates audio-core,
+# shader-audio); plan comrade ~/builds/amd/shader-backdrop/AUDIO_RUST_HANDOFF.md. To disable: move this file to
+# ~/.termux/boot-disabled/ (a .disabled suffix does NOT stop Termux:Boot from running it).
+exec bash /data/data/com.termux/files/home/shader-audio/ensure.sh >> /data/data/com.termux/files/home/.shader/shader-audio.log 2>&1

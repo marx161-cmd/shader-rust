@@ -1,0 +1,11 @@
+[package]
+name = "ringbox-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "The RINGBOX world (ctrl_ringbox.mp sim.py + _lib hand/kepler + ringbrain/losslog/gravskin) in Rust: one core for the Pixel brain (ringbox-brain) and the desktop driver (ringbox-py)."
+
+[dependencies]
+rebound-sys = { path = "../rebound-sys" }
+indexmap = "2"
+miniz_oxide = "0.8"

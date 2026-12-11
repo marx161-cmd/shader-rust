@@ -1,0 +1,4 @@
+# Phone binaries: cargo build --release --target aarch64-linux-android (NDK clang, minSdk 26).
+# Set the linker to your NDK, e.g. in ~/.cargo/config.toml or with
+#   CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
+# Desktop binaries: plain cargo build --release.

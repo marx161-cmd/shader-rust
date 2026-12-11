@@ -1,0 +1,20 @@
+[package]
+name = "music-hub"
+description = "The music hub (shader-backdrop docs/2026-11-25-music-hub-spec.md): a modulation matrix from the playing song's anchor points (v2 pack via song-core) to the slots a shader declares, fed to ShaderEditor through SIM FEED; changed through the `mhub` command."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+song-core = { path = "../song-core", default-features = false }
+serde_json = "1"
+libc = "0.2"
+miniz_oxide = "0.8"
+
+[[bin]]
+name = "mhub"
+path = "src/bin/mhub.rs"
+
+[[bin]]
+name = "hub-sim"
+path = "src/bin/hub-sim.rs"

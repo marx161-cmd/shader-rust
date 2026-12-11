@@ -1,0 +1,16 @@
+[package]
+name = "ringbox-py"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Python module ringbox_rs: the desktop ctrl_ringbox sim.py runs its world in ringbox-core behind RINGBOX_RUST=1."
+
+[lib]
+name = "ringbox_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+ringbox-core = { path = "../ringbox-core" }
+ringbox-pilot = { path = "../ringbox-pilot" }
+pilot-core = { path = "../pilot-core" }
+pyo3 = { version = "0.26", features = ["extension-module", "abi3-py312"] }

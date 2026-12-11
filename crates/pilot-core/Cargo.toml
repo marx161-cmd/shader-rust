@@ -1,0 +1,12 @@
+[package]
+name = "pilot-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "The PILOT driver core shared by the phone orrery brain (orrery-brain) and the desktop renderer (pilot-py): clocks, pose, rhythm, the driver state machine, planner links, the hole-world rails."
+
+[dependencies]
+pywire = { path = "../pywire" }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+miniz_oxide = "0.8"
+libc = "0.2"

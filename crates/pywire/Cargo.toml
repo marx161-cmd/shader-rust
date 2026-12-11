@@ -1,0 +1,8 @@
+[package]
+name = "pywire"
+description = "Talk to Python multiprocessing.connection peers: wire framing, HMAC handshake, pickle protocol 5 with numpy arrays (std only)"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]

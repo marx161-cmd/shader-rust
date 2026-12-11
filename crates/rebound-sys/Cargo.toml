@@ -1,0 +1,13 @@
+[package]
+name = "rebound-sys"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "REBOUND 5.2.2 (vendored C, GPL-3.0) built with cc + a thin shim, for the ringbox core. Same version as the Python package on comrade and the Pixel."
+links = "rebound"
+build = "build.rs"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,13 @@
+[package]
+name = "shader-go-signal"
+description = "Rust port of ~/bin/shader-go-signal (desktop go/pause/stop signal -> Pixel ~/.shader/shader_go.txt)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "shader-go-signal"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"

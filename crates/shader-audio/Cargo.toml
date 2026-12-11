@@ -1,0 +1,23 @@
+[package]
+name = "shader-audio"
+description = "The live music analysis process (plan: shader-backdrop/AUDIO_RUST_HANDOFF.md): reads the band tap, runs audio-core, publishes one shared block for the renderer and other readers. Desktop host; the phone host comes next."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "shader-audio"
+path = "src/main.rs"
+
+[dependencies]
+audio-core = { path = "../audio-core" }
+libc = "0.2"
+# the music hub (switched on by the flag file ~/.shader/music_hub; off = this process behaves as before)
+music-hub = { path = "../music-hub" }
+
+# the desktop looks songs up itself (index = sqlite); the phone is told the pack by ShaderEditor (`song` event)
+[target.'cfg(not(target_os = "android"))'.dependencies]
+song-core = { path = "../song-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+song-core = { path = "../song-core", default-features = false }

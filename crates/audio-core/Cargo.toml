@@ -1,0 +1,8 @@
+[package]
+name = "audio-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "The live music analysis shared by the desktop renderer and the phone (plan: shader-backdrop/AUDIO_RUST_HANDOFF.md): band rows in, finished numbers out. Pure: no file, socket or clock access."
+
+[dependencies]

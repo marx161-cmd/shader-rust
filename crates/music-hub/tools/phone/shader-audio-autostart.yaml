@@ -1,0 +1,39 @@
+name: shader-audio autostart (music hub)
+description: >-
+  Restart ~/shader-audio/shader-audio (beat clock + music hub) when it died: ShaderEditor fires external_trigger
+  feed_<feed> when a visible hub shader's SIM FEED is stale 3 s (at most every 15 s). Start-only. One profile per hub
+  feed name (add a profile when a new hub shader gets its own #define FEED). Apply from comrade:
+  cd ~/builds/crossplatform/Cybersyn && tools/cybersynctl apply <this file>. Same pattern as OrreryBrainAutostart.
+tasks:
+  - name: "shader-audio: ensure"
+    priority: 5
+    collisionMode: ABORT_NEW
+    actions:
+      - type: script.termux.run
+        label: start shader-audio if missing
+        args:
+          executable: ~/.termux/tasker/shader_audio_ensure.sh
+          arguments: ""
+          useRoot: "false"
+          timeoutMs: "10000"
+profiles:
+  - name: ShaderAudioAutostartEmberflown
+    enabled: true
+    group: Shaders
+    automationMode: SINGLE
+    enterTask: "shader-audio: ensure"
+    contexts:
+      - type: EVENT
+        config:
+          event: external_trigger
+          trigger: feed_emberflown
+  - name: ShaderAudioAutostartHubTest
+    enabled: true
+    group: Shaders
+    automationMode: SINGLE
+    enterTask: "shader-audio: ensure"
+    contexts:
+      - type: EVENT
+        config:
+          event: external_trigger
+          trigger: feed_hub_test
